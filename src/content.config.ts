@@ -7,6 +7,7 @@ const blog = defineCollection({
 	// Type-check frontmatter using a schema
 	schema: z.object({
 		title: z.string(),
+		draft: z.boolean().optional(),
 		date: z.coerce.date(),
 		heroImage: z.string().optional(),
 		tags: z.array(z.string()).optional()
