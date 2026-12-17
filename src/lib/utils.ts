@@ -15,8 +15,8 @@ function sortPostsByDateDesc(a: BlogPost, b: BlogPost) {
 }
 
 export function getSortedBlogPosts() {
-  sortedBlogPostsPromise ??= getCollection("blog").then((posts) =>
-    posts.slice().sort(sortPostsByDateDesc)
+  sortedBlogPostsPromise ??= getCollection("blog", ({ data }) => !data.draft).then(
+    (posts) => posts.sort(sortPostsByDateDesc)
   );
 
   return sortedBlogPostsPromise;
