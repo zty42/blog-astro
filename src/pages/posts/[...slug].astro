@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { getExcerpt, getSortedBlogPosts } from "@/lib/utils";
+import { getExcerpt, getReadingTime, getSortedBlogPosts } from "@/lib/utils";
 import BlogPost from "../../layouts/BlogPost.astro";
 import Layout from "../../layouts/Layout.astro";
 import { render } from "astro:content";
@@ -9,16 +9,27 @@ import { SITE_TITLE } from "../../consts";
 
 export async function getStaticPaths() {
   const posts = await getSortedBlogPosts();
-  return posts.map((post) => ({
+  return posts.map((post, index) => ({
     params: { slug: post.id },
-    props: post,
+    props: {
+      post,
+      prevPost: posts[index + 1] ?? null,
+      nextPost: posts[index - 1] ?? null,
+    },
   }));
 }
 
-const post = Astro.props as CollectionEntry<"blog">;
+interface Props {
+  post: CollectionEntry<"blog">;
+  prevPost: CollectionEntry<"blog"> | null;
+  nextPost: CollectionEntry<"blog"> | null;
+}
+
+const { post, prevPost, nextPost } = Astro.props;
 const { Content } = await render(post);
 const postUrl = new URL(`/posts/${post.id}/`, Astro.site ?? Astro.url);
 const description = post.data.description ?? getExcerpt(post.body);
+const readingTime = getReadingTime(post.body);
 ---
 
 <Layout
@@ -53,7 +64,12 @@ const description = post.data.description ?? getExcerpt(post.body);
     },
     "inLanguage": "zh-CN"
   })} />
-  <BlogPost {...post.data}>
+  <BlogPost
+    {...post.data}
+    readingTime={readingTime}
+    prevPost={prevPost}
+    nextPost={nextPost}
+  >
     <Prose>
       <Content />
     </Prose>

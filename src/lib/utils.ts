@@ -55,6 +55,29 @@ export function getExcerpt(body: string | undefined, maxLength = 150) {
   return text.length > maxLength ? `${text.slice(0, maxLength)}…` : text;
 }
 
+/**
+ * Estimate reading time in minutes for mixed CJK + Latin Markdown/MDX content.
+ */
+export function getReadingTime(body: string | undefined) {
+  if (!body) return 1;
+
+  const cleaned = body
+    .replace(/^\s*(import|export)\s.*$/gm, "")
+    .replace(/```[\s\S]*?```/g, "")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/<[^>]+>/g, "");
+
+  const cjkChars = (cleaned.match(/[\u4e00-\u9fff\u3400-\u4dbf]/g) ?? []).length;
+  const latinWords = cleaned
+    .replace(/[\u4e00-\u9fff\u3400-\u4dbf]/g, " ")
+    .split(/\s+/)
+    .filter((w) => /[a-zA-Z0-9]/.test(w)).length;
+
+  const minutes = cjkChars / 300 + latinWords / 200;
+  return Math.max(1, Math.ceil(minutes));
+}
+
 export function getSortedBlogTags() {
   sortedBlogTagsPromise ??= getSortedBlogPosts().then((posts) => {
     const tagCounts = new Map<string, number>();
