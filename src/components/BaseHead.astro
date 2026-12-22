@@ -2,30 +2,44 @@
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseHead /> component.
 import '../styles/global.css';
-import { SITE_TITLE,SITE_DESCRIPTION } from '../consts';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 
 interface Props {
 	title?: string;
 	description?: string;
 	image?: string;
+	type?: 'website' | 'article';
 }
 
 const siteURL = Astro.site ?? Astro.url;
 const canonicalURL = new URL(Astro.url.pathname, siteURL);
-const { title = SITE_TITLE, description = SITE_DESCRIPTION, image = '/oggraph.jpg' } = Astro.props;
+const {
+	title,
+	description = SITE_DESCRIPTION,
+	image = '/oggraph.jpg',
+	type = 'website',
+} = Astro.props;
+const isHome = Astro.url.pathname === '/';
+const pageTitle = !title || title === SITE_TITLE || isHome
+	? title || SITE_TITLE
+	: `${title} | ${SITE_TITLE}`;
 const socialImageURL = new URL(image, siteURL);
 ---
 
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#f7f7f4" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#23272e" media="(prefers-color-scheme: dark)" />
 <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+<link rel="preload" href="/GravitasOne-Regular.ttf" as="font" type="font/ttf" crossorigin />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link
 	rel="alternate"
 	type="application/rss+xml"
-	title={title}
-	href={new URL('rss.xml', Astro.site)}
+	title={SITE_TITLE}
+	href={new URL('rss.xml', siteURL)}
 />
 <meta name="generator" content={Astro.generator} />
 
@@ -48,30 +62,31 @@ const socialImageURL = new URL(image, siteURL);
       });
     };
 
-    const applyTheme = (theme) => {
-      root.classList.toggle("dark", theme === "dark");
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
 
-      try {
-        localStorage.setItem(storageKey, theme);
-      } catch {}
-
-      syncButtons();
-    };
-
-    const getPreferredTheme = () => {
+    const getSavedTheme = () => {
       try {
         const savedTheme = localStorage.getItem(storageKey);
         if (savedTheme === "dark" || savedTheme === "light") {
           return savedTheme;
         }
       } catch {}
-
-      return window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
+      return null;
     };
 
-    applyTheme(getPreferredTheme());
+    const applyTheme = (theme) => {
+      root.classList.toggle("dark", theme === "dark");
+      syncButtons();
+    };
+
+    // Only persist when the user explicitly toggles; otherwise follow the system.
+    applyTheme(getSavedTheme() ?? (media.matches ? "dark" : "light"));
+
+    media.addEventListener("change", (event) => {
+      if (getSavedTheme() === null) {
+        applyTheme(event.matches ? "dark" : "light");
+      }
+    });
 
     document.addEventListener("click", (event) => {
       if (!(event.target instanceof Element)) {
@@ -83,7 +98,12 @@ const socialImageURL = new URL(image, siteURL);
         return;
       }
 
-      applyTheme(root.classList.contains("dark") ? "light" : "dark");
+      const nextTheme = root.classList.contains("dark") ? "light" : "dark";
+      applyTheme(nextTheme);
+
+      try {
+        localStorage.setItem(storageKey, nextTheme);
+      } catch {}
     });
 
     if (document.readyState === "loading") {
@@ -98,21 +118,21 @@ const socialImageURL = new URL(image, siteURL);
 <link rel="canonical" href={canonicalURL} />
 
 <!-- Primary Meta Tags -->
-<title>{title}</title>
-<meta name="title" content={title} />
+<title>{pageTitle}</title>
+<meta name="title" content={pageTitle} />
 <meta name="description" content={description} />
 
 <!-- Open Graph / Facebook -->
-<meta property="og:type" content="website" />
+<meta property="og:type" content={type} />
 <meta property="og:url" content={canonicalURL} />
-<meta property="og:title" content={title} />
+<meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={socialImageURL} />
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:url" content={canonicalURL} />
-<meta property="twitter:title" content={title} />
+<meta property="twitter:title" content={pageTitle} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={socialImageURL} />
 

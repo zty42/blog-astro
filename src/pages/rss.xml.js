@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
-import { getSortedBlogPosts } from '../lib/utils';
+import { getExcerpt, getSortedBlogPosts } from '../lib/utils';
 
 export async function GET(context) {
 	const posts = await getSortedBlogPosts();
@@ -9,7 +9,10 @@ export async function GET(context) {
 		description: SITE_DESCRIPTION,
 		site: context.site,
 		items: posts.map((post) => ({
-			...post.data,
+			title: post.data.title,
+			pubDate: post.data.date,
+			description: post.data.description ?? getExcerpt(post.body, 200),
+			categories: post.data.tags,
 			link: `/posts/${post.id}/`,
 		})),
 	});

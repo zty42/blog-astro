@@ -32,6 +32,29 @@ export async function getPostsByTag(tag: string) {
   );
 }
 
+/**
+ * Build a plain-text excerpt from raw Markdown/MDX source.
+ * Strips MDX import/export lines, JSX/HTML tags, images, link syntax,
+ * code fences and common Markdown markers before truncating.
+ */
+export function getExcerpt(body: string | undefined, maxLength = 150) {
+  if (!body) return "";
+
+  const text = body
+    .replace(/^\s*(import|export)\s.*$/gm, "") // MDX import/export
+    .replace(/```[\s\S]*?```/g, "") // fenced code blocks
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "") // images
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1") // links -> text
+    .replace(/<[^>]+>/g, "") // HTML / JSX tags
+    .replace(/`([^`]*)`/g, "$1") // inline code
+    .replace(/^\s{0,3}(#{1,6}|>|[-*+]|\d+\.)\s+/gm, "") // headings, quotes, lists
+    .replace(/(\*\*|__|\*|_|~~)/g, "") // emphasis
+    .replace(/\s+/g, " ")
+    .trim();
+
+  return text.length > maxLength ? `${text.slice(0, maxLength)}…` : text;
+}
+
 export function getSortedBlogTags() {
   sortedBlogTagsPromise ??= getSortedBlogPosts().then((posts) => {
     const tagCounts = new Map<string, number>();
