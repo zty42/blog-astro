@@ -21,7 +21,7 @@ const renderedNotes = await Promise.all(
 
     {
       renderedNotes.length === 0 ? (
-        <p class="text-muted-foreground">No notes yet.</p>
+        <p class="text-muted-foreground">暂时还没有笔记。</p>
       ) : (
         <div class="flex flex-col gap-6">
           {renderedNotes.map(({ note, Content }) => (
