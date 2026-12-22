@@ -12,7 +12,7 @@ const latestPosts = await getLatestBlogPosts();
 	description="zty 的个人博客，记录技术、生活与思考，包含文章、笔记与归档。"
 >
 	<section class="mt-10 space-y-3">
-		<h2 class="text-lg font-semibold">Welcome</h2>
+		<h1 class="text-lg font-semibold">Welcome</h1>
 		<p class="text-sm text-muted-foreground">
 			这里是 zty 的个人博客，主要分享技术实践、生活记录和阶段性思考。
 		</p>
@@ -21,7 +21,7 @@ const latestPosts = await getLatestBlogPosts();
 		<h2 class="font-semibold mb-6">Latest Posts</h2>
 		<ul>
 			{latestPosts.map((post) => (
-				<PostListItem post={post} />
+				<PostListItem post={post} titleTag="span" />
 			))}
 		</ul>
 		<div class="mt-6">

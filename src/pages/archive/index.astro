@@ -25,7 +25,7 @@ const yearArray: string[] = Object.keys(postsGroup).sort(
       yearArray.map((year) => {
         return (
           <div class="my-6">
-            <h3 class="font-semibold">#{year}</h3>
+            <h2 class="font-semibold">#{year}</h2>
             <ul>
               {postsGroup[year].map((post) => (
                 <PostListItem post={post} titleTag="span" />
