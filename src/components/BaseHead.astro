@@ -145,3 +145,13 @@ const socialImageURL = new URL(image, siteURL);
   "url": siteURL.toString(),
   "inLanguage": "zh-CN"
 })} />
+
+<!-- Umami Analytics (production only) -->
+{import.meta.env.PROD && (
+  <script
+    is:inline
+    defer
+    src="https://umami.zt4fun.com/script.js"
+    data-website-id="f0455087-8af5-4825-a28b-193b975d0291"
+  ></script>
+)}
