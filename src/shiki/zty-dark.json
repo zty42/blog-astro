@@ -2,18 +2,18 @@
   "name": "zty-dark",
   "type": "dark",
   "colors": {
-    "editor.background": "#24231e",
-    "editor.foreground": "#edecec",
-    "editorLineNumber.foreground": "#969592",
-    "editorIndentGuide.background": "#3a3830",
-    "editor.selectionBackground": "#26241e",
-    "editor.inactiveSelectionBackground": "#2a2822",
-    "editorWhitespace.foreground": "#3a3830"
+    "editor.background": "#171a21",
+    "editor.foreground": "#e6e8ee",
+    "editorLineNumber.foreground": "#8b92a2",
+    "editorIndentGuide.background": "#272b36",
+    "editor.selectionBackground": "#232836",
+    "editor.inactiveSelectionBackground": "#1e222b",
+    "editorWhitespace.foreground": "#272b36"
   },
   "tokenColors": [
     {
       "scope": ["comment", "punctuation.definition.comment"],
-      "settings": { "foreground": "#969592", "fontStyle": "italic" }
+      "settings": { "foreground": "#8b92a2", "fontStyle": "italic" }
     },
     {
       "scope": ["string", "punctuation.definition.string", "string.unquoted"],

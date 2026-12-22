@@ -2,18 +2,18 @@
   "name": "zty-light",
   "type": "light",
   "colors": {
-    "editor.background": "#f0efea",
-    "editor.foreground": "#26251e",
-    "editorLineNumber.foreground": "#7a7974",
-    "editorIndentGuide.background": "#e2e2df",
-    "editor.selectionBackground": "#e6e5e0",
-    "editor.inactiveSelectionBackground": "#ebeae5",
-    "editorWhitespace.foreground": "#e2e2df"
+    "editor.background": "#f3f4f6",
+    "editor.foreground": "#18181b",
+    "editorLineNumber.foreground": "#63636e",
+    "editorIndentGuide.background": "#e5e7eb",
+    "editor.selectionBackground": "#e2e6ee",
+    "editor.inactiveSelectionBackground": "#eceef2",
+    "editorWhitespace.foreground": "#e5e7eb"
   },
   "tokenColors": [
     {
       "scope": ["comment", "punctuation.definition.comment"],
-      "settings": { "foreground": "#7a7974", "fontStyle": "italic" }
+      "settings": { "foreground": "#63636e", "fontStyle": "italic" }
     },
     {
       "scope": ["string", "punctuation.definition.string", "string.unquoted"],
