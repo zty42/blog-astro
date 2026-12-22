@@ -2,13 +2,13 @@
   "name": "zty-dark",
   "type": "dark",
   "colors": {
-    "editor.background": "#1b1913",
+    "editor.background": "#24231e",
     "editor.foreground": "#edecec",
     "editorLineNumber.foreground": "#969592",
-    "editorIndentGuide.background": "#2a2822",
+    "editorIndentGuide.background": "#3a3830",
     "editor.selectionBackground": "#26241e",
-    "editor.inactiveSelectionBackground": "#201e18",
-    "editorWhitespace.foreground": "#2a2822"
+    "editor.inactiveSelectionBackground": "#2a2822",
+    "editorWhitespace.foreground": "#3a3830"
   },
   "tokenColors": [
     {

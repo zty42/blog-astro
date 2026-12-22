@@ -24,35 +24,31 @@
   --secondary: #ebeae5;
   --secondary-foreground: #26251e;
   --muted: #ebeae5;
-  --muted-foreground: #7a7974;
+  --muted-foreground: #6b6a64;
   --accent: #ebeae5;
   --accent-foreground: #26251e;
-  --destructive: #ea4c89;
-  --destructive-foreground: #14120b;
   --border: #e2e2df;
   --input: #e2e2df;
   --ring: #504f49;
 }
 
 .dark {
-  --background: #23272e;
+  --background: #1c1b17;
   --foreground: #edecec;
-  --card: #1b1913;
+  --card: #24231e;
   --card-foreground: #edecec;
-  --popover: #1b1913;
+  --popover: #24231e;
   --popover-foreground: #edecec;
   --primary: #f9b3dd;
   --primary-foreground: #14120b;
-  --secondary: #201e18;
+  --secondary: #2a2822;
   --secondary-foreground: #edecec;
-  --muted: #201e18;
+  --muted: #2a2822;
   --muted-foreground: #969592;
-  --accent: #201e18;
+  --accent: #2a2822;
   --accent-foreground: #edecec;
-  --destructive: #f9b3dd;
-  --destructive-foreground: #14120b;
-  --border: #2a2822;
-  --input: #2a2822;
+  --border: #3a3830;
+  --input: #3a3830;
   --ring: #c2c0bf;
 }
 
@@ -75,8 +71,6 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -86,14 +80,24 @@
   *:focus-visible {
     @apply outline-2 outline-offset-2 outline-ring;
   }
-  /* Hide scrollbars (keep scrolling). */
+  /* Subtle theme-aware scrollbar. */
   html {
-    -ms-overflow-style: none; /* IE/Edge legacy */
-    scrollbar-width: none; /* Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
   }
   html::-webkit-scrollbar {
-    width: 0;
-    height: 0;
+    width: 6px;
+    height: 6px;
+  }
+  html::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  html::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    border-radius: 9999px;
+  }
+  html::-webkit-scrollbar-thumb:hover {
+    background-color: var(--muted-foreground);
   }
   /* Shiki emits inline colors; override them for dark mode using --shiki-dark* variables. */
   .dark pre.astro-code {
@@ -105,6 +109,8 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: ui-sans-serif, system-ui, -apple-system, "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 }
@@ -112,7 +118,7 @@
 @layer utilities {
   .link-hover {
     text-underline-offset: 4px;
-    text-decoration-color: var(--color-primary, #eb5600);
+    text-decoration-color: var(--color-primary);
     transition-property: color, text-decoration-color;
     transition-duration: 200ms;
     transition-timing-function: ease;
@@ -127,13 +133,18 @@
   .font-brand {
     font-family: "Gravitas One", ui-sans-serif, system-ui, sans-serif;
   }
-  .prose :is(h1, h2, h3, h4, h5, h6) {
+  .prose :is(h2, h3) {
     position: relative;
   }
-  .prose :is(h1, h2, h3, h4, h5, h6)::before {
+  /* Typography auto-inserts curly quotes around blockquotes; drop them for CJK text. */
+  .prose blockquote p:first-of-type::before,
+  .prose blockquote p:last-of-type::after {
+    content: none;
+  }
+  .prose :is(h2, h3)::before {
     content: "#";
     margin-right: 0.5rem;
-    color: var(--color-primary, #eb5600);
+    color: var(--color-primary);
     font-weight: 600;
     opacity: 0.9;
   }
