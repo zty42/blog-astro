@@ -3,12 +3,13 @@ import Layout from '../layouts/Layout.astro';
 import PostListItem from '../components/PostListItem.astro';
 import ArrowIcon from '../components/ArrowIcon.astro';
 import { getLatestBlogPosts } from '../lib/utils';
+import { SITE_TITLE } from '../consts';
 
 const latestPosts = await getLatestBlogPosts();
 ---
 
 <Layout
-	title="zty.im | zty 的个人博客"
+	title={`${SITE_TITLE} | zty 的个人博客`}
 	description="zty 的个人博客，记录技术、生活与思考，包含文章、笔记与归档。"
 >
 	<section class="mt-10 space-y-3">
