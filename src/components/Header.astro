@@ -12,7 +12,7 @@ const currentPath = new URL(Astro.request.url).pathname;
   >
     <div class="flex items-center justify-between">
       <div class="font-mono text-lg font-semibold tracking-tight">
-        <a href="/" class="flex items-center gap-2.5" aria-label="zty's blog 首页">
+        <a href="/" class="flex items-center gap-2.5" aria-label="~/zty/blog 首页">
           <Logo class="inline-block h-7 w-7 text-foreground" />
           <span class="inline-flex items-center">
             <span class="text-primary">~/</span><span>zty</span><span class="text-primary">/</span><span>blog</span><span aria-hidden="true" class="terminal-cursor ml-1 inline-block h-4 w-1.5 bg-primary"></span>
@@ -24,9 +24,7 @@ const currentPath = new URL(Astro.request.url).pathname;
       </div>
     </div>
     <div class="flex items-center justify-between gap-4">
-      <div
-        class="flex divide-x divide-border text-sm [&>*]:transition-colors [&>*]:duration-300"
-      >
+      <div class="flex divide-x divide-border text-sm">
         <HeaderLink href="/archive" active={currentPath.startsWith("/archive")}>
           Archive
         </HeaderLink>

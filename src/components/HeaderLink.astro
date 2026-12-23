@@ -10,7 +10,7 @@ const { href, active } = Astro.props;
 <a
   href={href}
   class:list={[
-    "text-muted-foreground hover:text-foreground px-4 link-hover",
+    "text-muted-foreground hover:text-foreground px-4 first:pl-0 link-hover",
     {
       "font-semibold underline text-foreground": active,
     },

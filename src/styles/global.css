@@ -103,7 +103,12 @@
     @apply bg-background text-foreground;
     font-family: ui-sans-serif, system-ui, -apple-system, "PingFang SC",
       "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .theme-switching,
+  .theme-switching *,
+  .theme-switching *::before,
+  .theme-switching *::after {
+    transition: none !important;
   }
 }
 

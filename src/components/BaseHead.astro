@@ -73,9 +73,20 @@ const socialImageURL = new URL(image, siteURL);
       return null;
     };
 
-    const applyTheme = (theme) => {
+    const applyTheme = (theme, disableTransitions = false) => {
+      if (disableTransitions) {
+        root.classList.add("theme-switching");
+      }
+
       root.classList.toggle("dark", theme === "dark");
       syncButtons();
+
+      if (disableTransitions) {
+        void window.getComputedStyle(root).opacity;
+        requestAnimationFrame(() => {
+          root.classList.remove("theme-switching");
+        });
+      }
     };
 
     // Only persist when the user explicitly toggles; otherwise follow the system.
@@ -83,7 +94,7 @@ const socialImageURL = new URL(image, siteURL);
 
     media.addEventListener("change", (event) => {
       if (getSavedTheme() === null) {
-        applyTheme(event.matches ? "dark" : "light");
+        applyTheme(event.matches ? "dark" : "light", true);
       }
     });
 
@@ -98,7 +109,7 @@ const socialImageURL = new URL(image, siteURL);
       }
 
       const nextTheme = root.classList.contains("dark") ? "light" : "dark";
-      applyTheme(nextTheme);
+      applyTheme(nextTheme, true);
 
       try {
         localStorage.setItem(storageKey, nextTheme);
