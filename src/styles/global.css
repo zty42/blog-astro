@@ -3,14 +3,6 @@
 @custom-variant dark (&:is(.dark *));
 @plugin "@tailwindcss/typography";
 
-@font-face {
-  font-family: "Gravitas One";
-  src: url("/GravitasOne-Subset.woff2") format("woff2");
-  font-display: swap;
-  font-style: normal;
-  font-weight: 400;
-}
-
 :root {
   --radius: 0.625rem;
   --background: #fafafa;
@@ -118,20 +110,42 @@
 @layer utilities {
   .link-hover {
     text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
     text-decoration-color: var(--color-primary);
     transition-property: color, text-decoration-color;
     transition-duration: 200ms;
     transition-timing-function: ease;
   }
   .link-hover:hover,
-  .link-hover:focus-visible {
+  .link-hover:focus-visible,
+  .group:hover .link-hover,
+  .group:focus-visible .link-hover {
     text-decoration-line: underline;
   }
 }
 
 @layer components {
-  .font-brand {
-    font-family: "Gravitas One", ui-sans-serif, system-ui, sans-serif;
+  .terminal-cursor {
+    animation: terminal-blink 1.1s step-end infinite;
+  }
+  @keyframes terminal-blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .terminal-cursor {
+      animation: none;
+    }
+  }
+  .prose a {
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: var(--color-border);
+    transition: color 200ms ease, text-decoration-color 200ms ease;
+  }
+  .prose a:hover,
+  .prose a:focus-visible {
+    text-decoration-color: var(--color-primary);
   }
   .prose :is(h2, h3) {
     position: relative;

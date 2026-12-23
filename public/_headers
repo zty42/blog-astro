@@ -1,5 +1,2 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
-
-/GravitasOne-Subset.woff2
-  Cache-Control: public, max-age=31536000, immutable
