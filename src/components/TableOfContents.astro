@@ -1,0 +1,196 @@
+---
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+  headings?: MarkdownHeading[];
+  variant: "inline" | "sidebar";
+}
+
+const { headings = [], variant } = Astro.props;
+
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 4);
+const hasToc = tocHeadings.length >= 2;
+const minDepth = hasToc ? Math.min(...tocHeadings.map((h) => h.depth)) : 2;
+
+const sidebarPaddingByLevel = ["pl-3", "pl-5", "pl-7"] as const;
+const inlinePaddingByLevel = ["pl-0", "pl-4", "pl-8"] as const;
+
+const getLevel = (depth: number) => Math.min(Math.max(depth - minDepth, 0), 2);
+---
+
+{hasToc && variant === "inline" && (
+  <details
+    data-toc-inline
+    class="group mt-6 rounded-lg border border-border bg-card/50 text-sm xl:hidden"
+  >
+    <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-2.5 font-medium text-foreground select-none [&::-webkit-details-marker]:hidden">
+      <span class="flex items-center gap-2">
+        <span class="font-mono text-xs text-primary" aria-hidden="true">#</span>
+        <span>目录</span>
+        <span class="text-xs font-normal text-muted-foreground">({tocHeadings.length})</span>
+      </span>
+      <svg
+        class="h-4 w-4 text-muted-foreground transition-transform duration-200 group-open:rotate-180"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 8l4 4 4-4" />
+      </svg>
+    </summary>
+    <nav aria-label="文章目录" class="border-t border-border px-4 py-3">
+      <ul class="space-y-1.5">
+        {tocHeadings.map((heading) => {
+          const level = getLevel(heading.depth);
+          return (
+            <li class={inlinePaddingByLevel[level]}>
+              <a
+                href={`#${heading.slug}`}
+                data-toc-link={heading.slug}
+                class="block py-0.5 leading-snug text-muted-foreground transition-colors hover:text-foreground data-[active=true]:font-medium data-[active=true]:text-primary"
+              >
+                {heading.text}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  </details>
+)}
+
+{hasToc && variant === "sidebar" && (
+  <aside
+    class="hidden xl:block absolute top-0 bottom-0 left-full ml-8 w-52 2xl:ml-12 2xl:w-56"
+  >
+    <div
+      data-toc-sidebar-scroll
+      class="toc-scroll sticky top-12 max-h-[calc(100vh-6rem)] overflow-y-auto pr-2"
+    >
+      <p class="mb-3 flex items-center gap-1.5 text-xs font-medium tracking-wide text-muted-foreground">
+        <span class="font-mono text-primary" aria-hidden="true">#</span>
+        <span>目录</span>
+      </p>
+      <nav aria-label="文章目录">
+        <ul class="border-l border-border text-[13px] leading-snug">
+          {tocHeadings.map((heading) => {
+            const level = getLevel(heading.depth);
+            return (
+              <li>
+                <a
+                  href={`#${heading.slug}`}
+                  data-toc-link={heading.slug}
+                  class:list={[
+                    sidebarPaddingByLevel[level],
+                    "block -ml-px border-l border-transparent py-1 text-muted-foreground transition-colors hover:border-muted-foreground/50 hover:text-foreground data-[active=true]:border-primary data-[active=true]:font-medium data-[active=true]:text-primary",
+                  ]}
+                >
+                  {heading.text}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </div>
+  </aside>
+)}
+
+<script>
+  const tocLinks = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]"),
+  );
+
+  if (tocLinks.length > 0) {
+    const slugs = [...new Set(tocLinks.map((link) => link.dataset.tocLink).filter(Boolean))] as string[];
+    const headings = slugs
+      .map((slug) => document.getElementById(slug))
+      .filter((el): el is HTMLElement => el !== null);
+
+    const sidebarScroll = document.querySelector<HTMLElement>("[data-toc-sidebar-scroll]");
+    let currentSlug = "";
+    let ticking = false;
+
+    const setActive = (slug: string) => {
+      if (!slug || slug === currentSlug) return;
+      currentSlug = slug;
+
+      for (const link of tocLinks) {
+        const isActive = link.dataset.tocLink === slug;
+        if (isActive) {
+          link.dataset.active = "true";
+          link.setAttribute("aria-current", "location");
+        } else {
+          delete link.dataset.active;
+          link.removeAttribute("aria-current");
+        }
+      }
+
+      if (sidebarScroll && sidebarScroll.offsetParent !== null) {
+        const activeSidebarLink = sidebarScroll.querySelector<HTMLAnchorElement>(
+          `[data-toc-link="${CSS.escape(slug)}"]`,
+        );
+        if (activeSidebarLink) {
+          const containerRect = sidebarScroll.getBoundingClientRect();
+          const linkRect = activeSidebarLink.getBoundingClientRect();
+          const relativeTop = linkRect.top - containerRect.top;
+          const relativeBottom = linkRect.bottom - containerRect.top;
+          const padding = 24;
+
+          if (relativeTop < padding) {
+            sidebarScroll.scrollTop += relativeTop - padding;
+          } else if (relativeBottom > sidebarScroll.clientHeight - padding) {
+            sidebarScroll.scrollTop += relativeBottom - sidebarScroll.clientHeight + padding;
+          }
+        }
+      }
+    };
+
+    const updateActiveHeading = () => {
+      ticking = false;
+      if (headings.length === 0) return;
+
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        setActive(headings[headings.length - 1].id);
+        return;
+      }
+
+      const offset = 120;
+      let active = headings[0];
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top <= offset) {
+          active = heading;
+        } else {
+          break;
+        }
+      }
+      setActive(active.id);
+    };
+
+    const requestUpdate = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateActiveHeading);
+      }
+    };
+
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate, { passive: true });
+    window.addEventListener("hashchange", requestUpdate);
+    updateActiveHeading();
+
+    // Collapse the inline mobile TOC after selecting a heading.
+    const inlineDetails = document.querySelector<HTMLDetailsElement>("[data-toc-inline]");
+    if (inlineDetails) {
+      inlineDetails.querySelectorAll("[data-toc-link]").forEach((link) => {
+        link.addEventListener("click", () => {
+          inlineDetails.open = false;
+        });
+      });
+    }
+  }
+</script>
