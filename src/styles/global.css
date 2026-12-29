@@ -109,6 +109,19 @@
     @apply bg-background text-foreground;
     font-family: ui-sans-serif, system-ui, -apple-system, "PingFang SC",
       "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    text-autospace: normal;
+  }
+  :is(pre, code, kbd, samp) {
+    text-autospace: no-autospace;
+  }
+  :is(h1, h2, h3, h4) {
+    text-wrap: balance;
+  }
+  .prose p {
+    text-wrap: pretty;
+  }
+  .prose :is(a, code) {
+    overflow-wrap: anywhere;
   }
   .theme-switching,
   .theme-switching *,
@@ -158,9 +171,6 @@
   .prose a:focus-visible {
     text-decoration-color: var(--color-primary);
   }
-  .prose :is(h2, h3) {
-    position: relative;
-  }
   .prose :is(h2, h3, h4) {
     scroll-margin-top: 1.5rem;
   }
@@ -182,12 +192,5 @@
   .prose blockquote p:first-of-type::before,
   .prose blockquote p:last-of-type::after {
     content: none;
-  }
-  .prose :is(h2, h3)::before {
-    content: "#";
-    margin-right: 0.5rem;
-    color: var(--color-primary);
-    font-weight: 600;
-    opacity: 0.9;
   }
 }
