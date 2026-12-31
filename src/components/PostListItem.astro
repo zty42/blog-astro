@@ -14,12 +14,12 @@ const TitleTag = titleTag;
 <li>
   <a
     href={`/posts/${post.id}/`}
-    class="group flex flex-col items-start gap-1 py-3 md:flex-row md:items-baseline md:gap-4"
+    class="group flex flex-col items-start gap-1 py-2.5 md:py-3 md:flex-row md:items-baseline md:gap-4"
   >
     <TitleTag class="link-hover text-balance leading-snug min-w-0 md:order-2">
       {post.data.title}
     </TitleTag>
-    <span class="shrink-0 md:order-1">
+    <span class="shrink-0 max-md:[&>time]:block max-md:[&>time]:text-xs md:order-1">
       <FormattedDate date={post.data.date} />
     </span>
   </a>

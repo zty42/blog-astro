@@ -24,7 +24,7 @@ const currentPath = new URL(Astro.request.url).pathname;
       </div>
     </div>
     <div class="flex items-center justify-between gap-4">
-      <div class="flex divide-x divide-border text-sm">
+      <div class="flex divide-x divide-border text-sm md:text-base">
         <HeaderLink href="/archive" active={currentPath.startsWith("/archive")}>
           Archive
         </HeaderLink>

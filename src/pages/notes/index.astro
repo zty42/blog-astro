@@ -25,9 +25,9 @@ const renderedNotes = await Promise.all(
       ) : (
         <div class="flex flex-col gap-6">
           {renderedNotes.map(({ note, Content }) => (
-            <article class="border border-border rounded-md p-4 bg-card">
+            <article class="md:flex md:items-baseline md:gap-4 [&>time]:shrink-0 max-md:[&>time]:mr-2 max-md:[&>time]:border-r max-md:[&>time]:border-border max-md:[&>time]:pr-2">
               <FormattedDate date={note.data.date} />
-              <div class="prose prose-sm dark:prose-invert max-w-none mt-2 break-words leading-relaxed [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
+              <div class="max-md:inline max-md:[&>p:first-child]:inline prose prose-sm dark:prose-invert max-w-none min-w-0 break-words leading-relaxed [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
                 <Content />
               </div>
             </article>
