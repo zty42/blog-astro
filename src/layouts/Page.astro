@@ -1,0 +1,21 @@
+---
+import Layout from './Layout.astro';
+
+interface Props {
+	frontmatter: {
+		title: string;
+		description: string;
+	};
+}
+
+const { title, description } = Astro.props.frontmatter;
+---
+
+<Layout title={title} description={description}>
+	<section class="mt-10">
+		<h1 class="text-xl font-semibold tracking-tight mb-6">{title}</h1>
+		<div class="space-y-4">
+			<slot />
+		</div>
+	</section>
+</Layout>
