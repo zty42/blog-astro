@@ -1,33 +1,29 @@
 ---
 interface Props {
-  class?: string;
+  direction?: "left" | "right";
 }
 
-const { class: className } = Astro.props;
+const { direction = "right" } = Astro.props;
 ---
 
-<!-- Minimal arrow with a small accent dot; theme-aware via currentColor + --color-primary. -->
+<!-- Kubai Icons Line · MIT · /kubai-icons-LICENSE.txt -->
 <svg
-  class={className}
+  class:list={[
+    "size-4 shrink-0 transition-transform duration-150",
+    direction === "left"
+      ? "motion-safe:group-hover:-translate-x-[3px]"
+      : "motion-safe:group-hover:translate-x-[3px]",
+  ]}
   viewBox="0 0 24 24"
   fill="none"
-  xmlns="http://www.w3.org/2000/svg"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
   aria-hidden="true"
   focusable="false"
 >
-  <path
-    d="M5 12h11"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-  />
-  <path
-    d="M13 7l5 5-5 5"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-  <circle cx="19" cy="12" r="1.2" fill="var(--color-primary)" />
+  <path d={direction === "left"
+    ? "M20.7 12L4.7 12M12.2 19.5L4.7 12L12.2 4.5"
+    : "M3.3 12L19.3 12M11.8 4.5L19.3 12L11.8 19.5"} />
 </svg>
-

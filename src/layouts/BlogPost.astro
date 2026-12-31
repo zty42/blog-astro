@@ -1,6 +1,7 @@
 ---
 import type { MarkdownHeading } from "astro";
 import type { CollectionEntry } from "astro:content";
+import ArrowIcon from "../components/ArrowIcon.astro";
 import FormattedDate from "../components/FormattedDate.astro";
 import TableOfContents from "../components/TableOfContents.astro";
 
@@ -74,7 +75,7 @@ const showUpdated =
 			<div>
 				{prevPost && (
 					<a href={`/posts/${prevPost.id}/`} class="group block">
-						<span class="block text-xs text-muted-foreground mb-1">← 上一篇</span>
+						<span class="flex items-center gap-1 text-xs text-muted-foreground mb-1"><ArrowIcon direction="left" />上一篇</span>
 						<span class="link-hover text-sm font-medium leading-snug">
 							{prevPost.data.title}
 						</span>
@@ -84,7 +85,7 @@ const showUpdated =
 			<div class="sm:text-right">
 				{nextPost && (
 					<a href={`/posts/${nextPost.id}/`} class="group block">
-						<span class="block text-xs text-muted-foreground mb-1">下一篇 →</span>
+						<span class="flex items-center gap-1 sm:justify-end text-xs text-muted-foreground mb-1">下一篇<ArrowIcon /></span>
 						<span class="link-hover text-sm font-medium leading-snug">
 							{nextPost.data.title}
 						</span>

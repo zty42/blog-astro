@@ -47,17 +47,15 @@ const socialImageURL = new URL(image, siteURL);
     const storageKey = "theme";
     const root = document.documentElement;
 
+    const next = { system: "light", light: "dark", dark: "system" };
+    const labels = { system: "跟随系统", light: "浅色", dark: "深色" };
+
     const syncButtons = () => {
-      const isDark = root.classList.contains("dark");
-
+      const mode = root.dataset.theme;
+      const label = `当前主题：${labels[mode]}，切换到${labels[next[mode]]}`;
       document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
-        if (!(button instanceof HTMLButtonElement)) {
-          return;
-        }
-
-        button.setAttribute("aria-pressed", String(isDark));
-        button.setAttribute("aria-label", isDark ? "切换到浅色" : "切换到深色");
-        button.setAttribute("title", isDark ? "切换到浅色" : "切换到深色");
+        button.setAttribute("aria-label", label);
+        button.title = label;
       });
     };
 
@@ -70,7 +68,7 @@ const socialImageURL = new URL(image, siteURL);
           return savedTheme;
         }
       } catch {}
-      return null;
+      return "system";
     };
 
     const applyTheme = (theme, disableTransitions = false) => {
@@ -78,7 +76,8 @@ const socialImageURL = new URL(image, siteURL);
         root.classList.add("theme-switching");
       }
 
-      root.classList.toggle("dark", theme === "dark");
+      root.dataset.theme = theme;
+      root.classList.toggle("dark", theme === "dark" || (theme === "system" && media.matches));
       syncButtons();
 
       if (disableTransitions) {
@@ -89,13 +88,10 @@ const socialImageURL = new URL(image, siteURL);
       }
     };
 
-    // Only persist when the user explicitly toggles; otherwise follow the system.
-    applyTheme(getSavedTheme() ?? (media.matches ? "dark" : "light"));
+    applyTheme(getSavedTheme());
 
-    media.addEventListener("change", (event) => {
-      if (getSavedTheme() === null) {
-        applyTheme(event.matches ? "dark" : "light", true);
-      }
+    media.addEventListener("change", () => {
+      if (root.dataset.theme === "system") applyTheme("system", true);
     });
 
     document.addEventListener("click", (event) => {
@@ -108,11 +104,12 @@ const socialImageURL = new URL(image, siteURL);
         return;
       }
 
-      const nextTheme = root.classList.contains("dark") ? "light" : "dark";
+      const nextTheme = next[root.dataset.theme];
       applyTheme(nextTheme, true);
 
       try {
-        localStorage.setItem(storageKey, nextTheme);
+        if (nextTheme === "system") localStorage.removeItem(storageKey);
+        else localStorage.setItem(storageKey, nextTheme);
       } catch {}
     });
 
