@@ -30,4 +30,4 @@ draft: false
 
 结尾附一张山顶的照片。
 
-![](https://img.zty95.com/photo_2023-10-23_09-39-52.jpg)
+![](https://img.zty.im/2023/photo_2023-10-23_09-39-52.jpg)
